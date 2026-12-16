@@ -8,8 +8,8 @@
 
 ```
 .
-├── index.html          首页
-├── about.html          关于（身份、时间线、数字、联系方式）
+├── index.html          首页，含三幅可切换的主视觉和写作计划示例
+├── about.html          关于（个人简介、三种角色、从 2008 年至今的时间线、用数据记录自己、联系方式）
 ├── thinking.html       九种数据分析思维（GAP / ORS / BDI）
 ├── book.html           著作《数据化分析》
 ├── writing.html        写作与公众号
@@ -20,8 +20,13 @@
 ├── sitemap.xml
 └── assets
     ├── css/style.css   全部样式（设计变量在 :root 中）
-    ├── js/main.js      导航、滚动揭示、页脚年份
-    └── img/favicon.svg
+    ├── js/main.js      导航、联系方式、写作示例、滚动揭示和书封交互
+    ├── js/scene.js     首页和思维页的粒子动画、三维曲线、切换及暂停控制
+    └── img
+        ├── favicon.svg
+        ├── avatar.jpg       线描头像
+        ├── ji.webp          首页骏马插画
+        └── book-cover.jpg   《数据化分析》封面
 ```
 
 ## 本地预览
@@ -108,6 +113,7 @@ curl -I https://linji.tech     # 应返回 200
 - **改配色 / 字体 / 间距**：只改 `assets/css/style.css` 顶部的 `:root` 变量即可全局生效。
 - **加新页面**：复制任一页面改内容，并把导航里的链接补上（页头、页脚、`sitemap.xml` 三处）。
 - **新增图片**：放进 `assets/img/`，用相对路径引用，不要用绝对路径。
+- **首页动效**：用左右按钮或滑动切换画面。粒子沿骏马轮廓移动，换插画时需同步调整 `scene.js` 里的 `paths` 坐标。系统开启「减少动态效果」时，动画默认暂停。
 
 ## 内容来源与边界
 
