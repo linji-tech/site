@@ -1,0 +1,665 @@
+:root {
+  color-scheme: dark;
+  --paper: #080b11;
+  --ink: #f3f6fb;
+  --muted: #a1acbe;
+  --line: #292f3c;
+  --accent: #c6fc66;
+  --accent-ink: #121810;
+  --heading: var(--sans);
+  --round: 4px;
+  --gutter: clamp(28px, 6.8vw, 144px);
+  --measure: 1520px;
+  --offset: 108px;
+}
+.labbar {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  background: #080b11ed;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid #222834;
+}
+.labbar .wrap,
+.labbar nav,
+.signature,
+.hint,
+.viewport figcaption {
+  display: flex;
+  align-items: center;
+}
+.labbar .wrap {
+  height: clamp(78px, 6vw, 106px);
+  justify-content: space-between;
+  gap: 30px;
+}
+.labbar nav {
+  gap: clamp(26px, 3vw, 56px);
+  font: 500 15px/1.4 var(--body);
+  color: #c3cbd9;
+}
+.labbar nav a {
+  position: relative;
+  padding: 20px 0;
+}
+.labbar nav a:hover,
+.labbar nav a[aria-current] {
+  color: var(--accent);
+}
+.signature {
+  gap: 12px;
+  font-size: 25px;
+  font-weight: 700;
+}
+.signature svg {
+  color: var(--accent);
+}
+.signature span {
+  font: 12px/1 var(--mono);
+  letter-spacing: 0.1em;
+  margin-top: 6px;
+}
+.labbar .contact-link {
+  min-height: 40px;
+  padding: 9px 18px;
+  font-weight: 500;
+  font-size: 14px;
+  border-color: #495165;
+}
+.lab-intro {
+  padding-top: clamp(26px, 2.5vw, 46px);
+}
+.lab-scene {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+  position: relative;
+}
+.formula-copy {
+  position: relative;
+  z-index: 1;
+}
+.readout {
+  font: 13px/1.55 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.formula-copy .readout {
+  font: 500 clamp(14px, 1.03vw, 18px)/1.35 var(--body);
+  letter-spacing: 0.085em;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: var(--accent);
+}
+.formula-copy i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 14px #bdff5c88;
+}
+.formula-copy h1 {
+  font: bold clamp(62px, 6.75vw, 124px)/1.14 var(--heading);
+  letter-spacing: -0.045em;
+  margin: 0.3em 0 0.32em -0.036em;
+}
+.formula-copy h1 span {
+  display: block;
+  white-space: nowrap;
+}
+.formula-copy h1 span:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.14em;
+  height: 0.14em;
+  margin-left: 0.1em;
+  background: var(--accent);
+}
+.formula-copy p {
+  font-size: clamp(17px, 1.38vw, 24px);
+  line-height: 1.85;
+  max-width: min(22em, 95%);
+  color: #b0b9ca;
+}
+.formula-copy .actions {
+  margin-top: clamp(28px, 3vw, 54px);
+}
+.lab .primary {
+  min-height: 52px;
+  gap: 24px;
+  font-size: 16px;
+  padding-inline: 24px;
+}
+.lab .primary:hover,
+.lab .copy-account:hover {
+  color: var(--paper);
+  background: white;
+}
+.formula-copy .text-link {
+  font-weight: 500;
+  gap: 10px;
+}
+.formula-copy .text-link span {
+  color: var(--accent);
+  font: 22px/1 var(--sans);
+}
+.viewport {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(496px, 40vw, 760px);
+  background: radial-gradient(ellipse, #1a234044 0%, transparent 74%);
+}
+.viewport::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10% -7%;
+  background-image: radial-gradient(#46506970 0.8px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse, #000 37%, transparent 72%);
+}
+#sculpture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+#sculpture:active {
+  cursor: grabbing;
+}
+#sculpture:focus-visible {
+  outline-offset: 0;
+}
+.axis {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  color: #5c6a81;
+  pointer-events: none;
+}
+.axis:nth-child(2) {
+  left: auto;
+  right: 2%;
+}
+.axis::before,
+.axis::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  top: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+}
+.axis::after {
+  transform: rotate(90deg);
+}
+.plot-label,
+.viewport figcaption {
+  position: absolute;
+  bottom: 2%;
+  height: 40px;
+  color: #aebbd1;
+}
+.plot-label {
+  display: inline-flex;
+  align-items: center;
+  left: 0;
+  font: 12px/1 var(--mono);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+.plot-label span {
+  color: var(--accent);
+  margin-left: 0.5em;
+}
+.plot-label b {
+  font: 500 13px var(--body);
+}
+.viewport figcaption {
+  right: 0;
+  gap: 15px;
+}
+.hint {
+  gap: 9px;
+  font: 13px var(--body);
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+.spin {
+  height: 40px;
+  width: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  border: 1px solid #424c60;
+  border-radius: 50%;
+}
+.spin:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.spin[data-playing="true"] .play-mark,
+.spin[data-playing="false"] .pause-mark {
+  display: none;
+}
+.instruments {
+  margin: clamp(20px, 2.2vw, 42px) 0 var(--section);
+  border-block: 1px solid var(--line);
+}
+.selectors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+.sequence {
+  padding: clamp(22px, 2.1vw, 40px) 0;
+}
+.sequence + .sequence {
+  border-left: 1px solid var(--line);
+  padding-left: 3vw;
+}
+.sequence:not(:last-child) {
+  padding-right: 3vw;
+}
+.sequence h3 {
+  display: flex;
+  align-items: center;
+  color: #dbe3f1;
+  font: 500 16px/1.5 var(--body);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.sequence h3 span {
+  font: 14px/1.5 var(--mono);
+  letter-spacing: 0.08em;
+  color: #a2adc3;
+}
+.sequence:has([aria-pressed="true"]) h3 span {
+  color: var(--accent);
+}
+.sequence > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+.sequence button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ced8e8;
+  background: #121721;
+  font: 500 16px/1.4 var(--body);
+  letter-spacing: 0.02em;
+  border: 1px solid #282f3e;
+  padding: 12px 4px;
+  border-radius: var(--round);
+}
+.sequence button span {
+  font: 12px var(--mono);
+  color: #8897ad;
+}
+.sequence button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.sequence button[aria-pressed="true"] {
+  background: #1c2618;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.sequence button[aria-pressed="true"] span {
+  color: inherit;
+}
+.result {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  gap: 7%;
+  padding: 36px 0;
+}
+.result h3 {
+  margin-top: 10px;
+  font-size: clamp(22px, 2vw, 34px);
+}
+.result p,
+.research-note {
+  color: var(--muted);
+}
+.module {
+  padding-block: var(--section);
+  border-top: 1px solid var(--line);
+}
+.module-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 3.2vw;
+  margin-bottom: 4vw;
+}
+.module-head h2,
+.foot h2 {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.research-note {
+  max-width: 46em;
+  margin-bottom: 48px;
+}
+.lab .exercise {
+  border-left: 2px solid var(--accent);
+  padding-left: 4vw;
+}
+.lab .cover {
+  mix-blend-mode: normal;
+  padding: 3.5vw 0;
+  border-radius: var(--round);
+  background: #e8eef6;
+}
+.lab .cover img {
+  mix-blend-mode: multiply;
+  width: 74%;
+}
+.lab .bio .portrait {
+  mix-blend-mode: normal;
+}
+.lab .timeline .date,
+.lab .record dd {
+  font-family: var(--mono), var(--sans);
+}
+.lab .profile-block {
+  max-width: 980px;
+  margin: auto;
+}
+.lab .module .method-head h3 {
+  font-weight: 600;
+}
+.lab .contact-dialog {
+  background: #10151f;
+}
+@media (max-height: 820px) and (min-width: 1100px) {
+  .lab-intro {
+    padding-top: 20px;
+  }
+  .viewport {
+    height: clamp(460px, 39vw, 710px);
+  }
+  .instruments {
+    margin-top: 1.5vw;
+  }
+}
+@media (max-width: 1100px) {
+  .labbar nav {
+    gap: 24px;
+  }
+  .lab-scene {
+    grid-template-columns: 44% 56%;
+  }
+  .formula-copy h1 {
+    font-size: 7.15vw;
+  }
+  .formula-copy .actions {
+    gap: 24px;
+  }
+  .sequence + .sequence {
+    padding-left: 2vw;
+  }
+  .sequence:not(:last-child) {
+    padding-right: 2vw;
+  }
+  .sequence button {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .sequence button span {
+    font-size: 11px;
+  }
+  .viewport {
+    height: 46vw;
+  }
+  .lab .primary {
+    font-size: 15px;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+}
+@media (max-width: 930px) {
+  :root {
+    --gutter: 4.5vw;
+    --offset: 88px;
+  }
+  .signature span,
+  .sequence button span {
+    display: none;
+  }
+  .signature {
+    gap: 8px;
+    font-size: 22px;
+  }
+  .signature svg {
+    width: 36px;
+  }
+  .labbar .wrap {
+    gap: 12px;
+  }
+  .labbar nav {
+    gap: 18px;
+  }
+  .labbar .contact-link {
+    padding: 8px 14px;
+  }
+  .lab-scene {
+    padding-block: 20px;
+  }
+  .formula-copy h1 {
+    font-size: 7.55vw;
+    margin: 0.36em 0;
+  }
+  .formula-copy .actions {
+    gap: 20px;
+  }
+  .formula-copy p {
+    font-size: 16px;
+  }
+  .formula-copy .readout {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .axis {
+    top: 2%;
+  }
+  .hint {
+    font-size: 12px;
+  }
+  .sequence h3 {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .sequence button {
+    font-size: 15px;
+  }
+  .sequence > div {
+    gap: 6px;
+  }
+  .lab .volume {
+    grid-template-columns: 32% 1fr;
+  }
+}
+@media (max-width: 735px) {
+  :root {
+    --gutter: 5.6vw;
+    --offset: 110px;
+  }
+  .labbar .wrap {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px;
+    padding-top: 12px;
+  }
+  .labbar nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .labbar nav a {
+    padding: 12px 0 14px;
+  }
+  .labbar .contact-link {
+    min-height: 34px;
+    padding: 6px 11px;
+    font-size: 13px;
+    gap: 8px;
+  }
+  .signature span {
+    display: block;
+    font-size: 10px;
+  }
+  .signature svg {
+    width: 34px;
+  }
+  .lab-intro {
+    padding-top: 34px;
+  }
+  .lab-scene {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-block: 0;
+  }
+  .formula-copy h1 {
+    font-size: clamp(44px, 13.6vw, 74px);
+    line-height: 1.13;
+    letter-spacing: -0.04em;
+    margin: 0.32em 0;
+  }
+  .formula-copy p {
+    max-width: 28em;
+    line-height: 1.72;
+  }
+  .formula-copy .readout {
+    font-size: 13px;
+  }
+  .formula-copy .actions {
+    margin-top: 20px;
+    gap: 24px;
+  }
+  .lab .primary {
+    min-height: 44px;
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+  .formula-copy .text-link {
+    font-size: 14px;
+  }
+  .viewport {
+    height: clamp(304px, 86vw, 470px);
+  }
+  .viewport::before {
+    inset: 0 -5%;
+  }
+  .plot-label,
+  .viewport figcaption {
+    bottom: 0;
+    height: 36px;
+  }
+  .hint,
+  .plot-label,
+  .plot-label b {
+    font-size: 12px;
+  }
+  .viewport figcaption {
+    gap: 12px;
+  }
+  .spin {
+    width: 36px;
+    height: 36px;
+  }
+  .axis {
+    top: 12%;
+  }
+  .axis:nth-child(2) {
+    right: 4%;
+  }
+  .selectors {
+    grid-template-columns: 1fr;
+    padding: 14px 0;
+    gap: 10px;
+  }
+  .sequence,
+  .sequence + .sequence,
+  .sequence:not(:last-child) {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    align-items: center;
+    padding: 0;
+    border: 0;
+  }
+  .sequence h3 {
+    flex-direction: column;
+    align-items: start;
+    gap: 0;
+    font-size: 14px;
+    margin: 0;
+  }
+  .sequence h3 span {
+    font-size: 11px;
+  }
+  .sequence button {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 9px 3px;
+    gap: 4px;
+  }
+  .result {
+    grid-template-columns: 1fr;
+    padding: 24px 0;
+    gap: 18px;
+  }
+  .module-head {
+    display: block;
+    margin-bottom: 28px;
+  }
+  .module-head h2 {
+    margin-top: 10px;
+  }
+  .lab .volume {
+    grid-template-columns: 1fr;
+  }
+  .lab .cover {
+    padding: 25px 0;
+  }
+  .lab .cover img {
+    width: 192px;
+  }
+  .lab .exercise {
+    border-top: 1px solid var(--accent);
+    border-left: 0;
+    padding: 28px 0 0;
+  }
+  .research-note {
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 355px) {
+  .labbar nav {
+    font-size: 13px;
+  }
+  .hint svg {
+    display: none;
+  }
+  .formula-copy .actions {
+    gap: 12px;
+  }
+  .lab .primary {
+    padding-inline: 14px;
+  }
+}

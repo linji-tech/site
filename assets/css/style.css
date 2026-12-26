@@ -775,20 +775,16 @@ button.question::after {
 /* 数据条 */
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(50%, 180px), 1fr));
   gap: 0;
   margin-top: clamp(40px, 6vw, 72px);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
-/* 三格版：按实际条目数等分，避免末尾留出空格 */
-.stats.stats-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .stat {
-  padding: 26px 22px 24px 0;
+  padding: 26px 0 24px;
+  text-align: center;
   border-right: 1px solid var(--line);
 }
 
@@ -801,6 +797,7 @@ button.question::after {
   font-size: clamp(22px, 2.8vw, 30px);
   letter-spacing: 0.02em;
   line-height: 1.2;
+  white-space: nowrap;
   display: block;
 }
 
@@ -816,39 +813,6 @@ button.question::after {
   font-size: 12.5px;
   letter-spacing: 0.08em;
   color: var(--muted);
-}
-
-@media (max-width: 900px) {
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stat {
-    border-bottom: 1px solid var(--line);
-    padding-right: 16px;
-  }
-
-  .stat:nth-child(2n) {
-    border-right: 0;
-    padding-left: 18px;
-  }
-
-  .stat:nth-last-child(-n + 2) {
-    border-bottom: 0;
-  }
-
-  /* 三格版在窄屏仍是两列，第三格独占末行 */
-  .stats.stats-3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stats-3 .stat:nth-child(2) {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .stats-3 .stat:nth-child(3) {
-    border-right: 0;
-  }
 }
 
 /* ------------------------------ 区块 ------------------------------ */
@@ -1226,6 +1190,28 @@ button.question::after {
 .posts + .btn {
   margin-top: 42px;
 }
+.posts summary {
+  cursor: pointer;
+  list-style: none;
+}
+.posts summary::-webkit-details-marker {
+  display: none;
+}
+.posts summary.post-row::after {
+  content: "+";
+}
+.posts details[open] summary.post-row::after {
+  content: "−";
+}
+.article-body {
+  max-width: 42em;
+  margin: 0 auto 36px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.article-body p + p {
+  margin-top: 1em;
+}
 
 /* 价值阶梯 */
 .ladder {
@@ -1546,6 +1532,17 @@ button.question::after {
   margin-bottom: 16px;
 }
 .contact-dialog p:not(.eyebrow) {
+  color: var(--ink-2);
+}
+.copy-account {
+  margin: 20px 12px 0 0;
+  padding: 8px 0;
+  color: var(--accent);
+  border-bottom: 1px solid currentColor;
+  cursor: pointer;
+}
+.copy-result {
+  font-size: 14px;
   color: var(--ink-2);
 }
 html:has(dialog[open]) {
