@@ -202,6 +202,7 @@ function index(d) {
         <div class="btn-row">${btn("about.html", "了解我的经历")}
           <a class="btn btn-ghost contact-link" href="about.html#contact">公众号留言</a>
         </div>
+        <p style="margin-top:22px"><a class="text-link" href="compare.html">四种风格对比 ${arrow}</a></p>
       </div>
     </div>
   </section>`;
